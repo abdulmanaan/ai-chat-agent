@@ -1,0 +1,75 @@
+{% extends 'settings_base.html' %}
+
+{% block title %}Profile - AI Chat Agent{% endblock %}
+
+{% block settings_content %}
+
+<div class="settings-header">
+    <h1 class="settings-title">My Profile</h1>
+    <p class="settings-subtitle">Update your display name and view your account details.</p>
+</div>
+
+<!-- Account Info (read only) -->
+<div class="settings-card">
+    <h2 class="card-section-title">Account Information</h2>
+
+    <div class="profile-info-row">
+        <span class="profile-info-label">Email</span>
+        <span class="profile-info-value">{{ user.email }}</span>
+    </div>
+
+    <div class="profile-info-row">
+        <span class="profile-info-label">Username</span>
+        <span class="profile-info-value">{{ user.username }}</span>
+    </div>
+
+    <div class="profile-info-row">
+        <span class="profile-info-label">Joined</span>
+        <span class="profile-info-value">{{ user.date_joined|date:"F j, Y" }}</span>
+    </div>
+
+    <div class="profile-info-row">
+        <span class="profile-info-label">Login method</span>
+        <span class="profile-info-value">Google OAuth</span>
+    </div>
+</div>
+
+<!-- Edit Name -->
+<div class="settings-card">
+    <h2 class="card-section-title">Edit Display Name</h2>
+
+    <form method="POST" action="/profile/">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label class="form-label" for="first_name">First Name</label>
+            <input
+                type="text"
+                id="first_name"
+                name="first_name"
+                class="form-input"
+                value="{{ user.first_name }}"
+                placeholder="Enter your first name"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="last_name">Last Name</label>
+            <input
+                type="text"
+                id="last_name"
+                name="last_name"
+                class="form-input"
+                value="{{ user.last_name }}"
+                placeholder="Enter your last name"
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-dark">Save Changes</button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

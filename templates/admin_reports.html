@@ -1,0 +1,62 @@
+{% extends 'settings_base.html' %}
+
+{% block title %}Reports - AI Chat Agent{% endblock %}
+
+{% block reports_active %}active{% endblock %}
+
+{% block settings_content %}
+
+<div class="settings-header">
+    <h1 class="settings-title">Reports</h1>
+    <p class="settings-subtitle">Overview of system usage and activity.</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p class="stat-label">Total Users</p>
+        <p class="stat-value">{{ total_users }}</p>
+    </div>
+
+    <div class="stat-card">
+        <p class="stat-label">Total Conversations</p>
+        <p class="stat-value">{{ total_conversations }}</p>
+    </div>
+
+    <div class="stat-card">
+        <p class="stat-label">Total Messages</p>
+        <p class="stat-value">{{ total_messages }}</p>
+    </div>
+
+</div>
+
+<!-- Today's Usage Table -->
+<div class="settings-card">
+    <h2 class="card-section-title">Today's Message Usage</h2>
+
+    {% if today_usage %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Messages Used</th>
+                <th>Messages Left</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in today_usage %}
+            <tr>
+                <td>{{ record.email }}</td>
+                <td>{{ record.count }}</td>
+                <td>{{ record.left }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="empty-state">No messages sent today yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

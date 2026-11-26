@@ -1,0 +1,51 @@
+{% extends 'settings_base.html' %}
+
+{% block title %}WhatsApp Settings - AI Chat Agent{% endblock %}
+
+{% block whatsapp_active %}active{% endblock %}
+
+{% block settings_content %}
+
+<div class="settings-header">
+    <h1 class="settings-title">WhatsApp Integration</h1>
+    <p class="settings-subtitle">
+        Save your WhatsApp credentials.
+    </p>
+</div>
+
+<div class="settings-card">
+    <form method="POST" action="/settings/whatsapp/">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label class="form-label" for="phone_number">WhatsApp Phone Number</label>
+            <input
+                type="text"
+                id="phone_number"
+                name="phone_number"
+                class="form-input"
+                placeholder="+92 300 1234567"
+                value="{{ settings.phone_number }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="api_key">WhatsApp API Key</label>
+            <input
+                type="text"
+                id="api_key"
+                name="api_key"
+                class="form-input"
+                placeholder="Enter your WhatsApp Business API key"
+                value="{{ settings.api_key }}"
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-dark">Save Settings</button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}Chat - AI Chat Agent{% endblock %}
+
+{% block content %}
+
+<div class="chat-page">
+
+    <!-- Chat Navbar -->
+    <div class="chat-navbar">
+        <a href="/" class="chat-navbar-title">✦ AI Chat Agent</a>
+        <div class="chat-navbar-right">
+            <span class="message-counter" id="messageCounter">
+                {{ messages_left }} messages left today
+            </span>
+            <a href="/settings/whatsapp/" class="btn btn-outline">Settings</a>
+            <a href="/logout/" class="btn btn-outline">Sign out</a>
+            <a href="/profile/" class="user-avatar" title="My Profile">
+                {{ user.first_name|first|upper }}
+            </a>
+            <a href="/profile/" class="user-name">{{ user.first_name }}</a>
+        </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="chat-messages" id="chatMessages">
+
+        {% if not previous_messages %}
+        <div class="chat-welcome" id="chatWelcome">
+            <div class="chat-welcome-icon">✦</div>
+            <h2>How can I help you today?</h2>
+            <p>Start a conversation with your AI assistant.</p>
+        </div>
+        {% endif %}
+
+        {% for msg in previous_messages %}
+        <div class="message-wrapper {% if msg.sender == 'user' %}message-user{% else %}message-ai{% endif %}">
+            {% if msg.sender == 'ai' %}
+                <div class="ai-avatar">✦</div>
+            {% endif %}
+            <div class="message-bubble">{{ msg.content }}</div>
+        </div>
+        {% endfor %}
+
+        <!-- Limit banner shown when daily limit is reached on page load -->
+        {% if messages_left == 0 %}
+        <div class="premium-banner" id="premiumBanner">
+            <p class="premium-banner-title">Daily limit reached</p>
+            <p class="premium-banner-text">
+                You have used all 100 free messages for today.
+                To continue chatting, you will need a Premium plan.
+                Your free limit resets automatically every day at midnight.
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+        {% if messages_left > 0 %}
+        <div class="chat-input-wrapper">
+            <textarea
+                id="messageInput"
+                class="chat-input"
+                placeholder="Type your message here..."
+                rows="1"
+            ></textarea>
+            <button class="chat-send-btn" id="sendBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+        <p class="chat-input-hint">Press Enter to send · Shift+Enter for new line</p>
+        {% else %}
+        <div class="chat-input-wrapper input-disabled">
+            <textarea
+                class="chat-input"
+                placeholder="Daily limit reached. Resets at midnight."
+                rows="1"
+                disabled
+            ></textarea>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

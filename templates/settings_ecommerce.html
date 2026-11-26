@@ -1,0 +1,62 @@
+{% extends 'settings_base.html' %}
+
+{% block title %}E-commerce Settings - AI Chat Agent{% endblock %}
+
+{% block ecommerce_active %}active{% endblock %}
+
+{% block settings_content %}
+
+<div class="settings-header">
+    <h1 class="settings-title">E-commerce Integration</h1>
+    <p class="settings-subtitle">
+        Save your store credentials.
+    </p>
+</div>
+
+<div class="settings-card">
+    <form method="POST" action="/settings/ecommerce/">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label class="form-label" for="store_type">Store Type</label>
+            <select id="store_type" name="store_type" class="form-input form-select">
+                <option value="">-- Select your store platform --</option>
+                <option value="shopify" {% if settings.store_type == 'shopify' %}selected{% endif %}>Shopify</option>
+                <option value="amazon" {% if settings.store_type == 'amazon' %}selected{% endif %}>Amazon</option>
+                <option value="woocommerce" {% if settings.store_type == 'woocommerce' %}selected{% endif %}>WooCommerce</option>
+                <option value="other" {% if settings.store_type == 'other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="store_url">Store URL</label>
+            <input
+                type="url"
+                id="store_url"
+                name="store_url"
+                class="form-input"
+                placeholder="https://yourstore.myshopify.com"
+                value="{{ settings.store_url }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="api_key">Store API Key</label>
+            <input
+                type="text"
+                id="api_key"
+                name="api_key"
+                class="form-input"
+                placeholder="Enter your store API key"
+                value="{{ settings.api_key }}"
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-dark">Save Settings</button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

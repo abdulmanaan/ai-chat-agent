@@ -1,0 +1,47 @@
+{% extends 'settings_base.html' %}
+
+{% block title %}Users - AI Chat Agent{% endblock %}
+
+{% block users_active %}active{% endblock %}
+
+{% block settings_content %}
+
+<div class="settings-header">
+    <h1 class="settings-title">User Management</h1>
+    <p class="settings-subtitle">View all registered users and their account details.</p>
+</div>
+
+<div class="settings-card">
+    {% if all_users %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Joined</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in all_users %}
+            <tr>
+                <td>{{ u.get_full_name|default:u.username }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.date_joined|date:"M j, Y" }}</td>
+                <td>
+                    {% if u.is_staff %}
+                        <span class="badge badge-admin">Admin</span>
+                    {% else %}
+                        <span class="badge badge-user">User</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="empty-state">No users found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
